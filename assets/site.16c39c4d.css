@@ -1,0 +1,276 @@
+/* GitHub Store — موقع المتجر.
+   الهوية من التطبيق: ورق أخضر باهت، حبر أخضر داكن، وختم شنجرفي واحد (وسم الإصدار وزر التنزيل).
+   لا خطوط ولا صور خارجية: خطوط النظام فقط. كل المقاسات منطقية (inline/block) لتصلح لليمين واليسار. */
+
+/* tokens:light:start */
+:root {
+  --paper: #E6EFEA;
+  --raised: #F3F8F5;
+  --mist: #D2E0D8;
+  --ink: #12261F;
+  --stone: #4A645A;
+  --accent: #B5301C;
+  --on-accent: #FFFFFF;
+  --stamp: #AE2D17;
+  --focus: #0B57D0;
+  --band: #12261F;
+  --band-ink: #E6EFEA;
+  --band-stone: #B9CCC2;
+  --band-focus: #8AB4F8;
+  --line: rgba(18, 38, 31, .18);
+}
+/* tokens:light:end */
+
+@media (prefers-color-scheme: dark) {
+  /* tokens:dark-media:start */
+  :root:not([data-theme="light"]) {
+    --paper: #0E1B17;
+    --raised: #16271F;
+    --mist: #1F342C;
+    --ink: #E4EEE8;
+    --stone: #9AB1A6;
+    --accent: #F0583C;
+    --on-accent: #1B0A05;
+    --stamp: #FF8F76;
+    --focus: #8AB4F8;
+    --band: #16271F;
+    --band-ink: #E4EEE8;
+    --band-stone: #A9BFB4;
+    --band-focus: #8AB4F8;
+    --line: rgba(228, 238, 232, .22);
+  }
+  /* tokens:dark-media:end */
+}
+
+/* tokens:dark-attr:start */
+:root[data-theme="dark"] {
+  --paper: #0E1B17;
+  --raised: #16271F;
+  --mist: #1F342C;
+  --ink: #E4EEE8;
+  --stone: #9AB1A6;
+  --accent: #F0583C;
+  --on-accent: #1B0A05;
+  --stamp: #FF8F76;
+  --focus: #8AB4F8;
+  --band: #16271F;
+  --band-ink: #E4EEE8;
+  --band-stone: #A9BFB4;
+  --band-focus: #8AB4F8;
+  --line: rgba(228, 238, 232, .22);
+}
+/* tokens:dark-attr:end */
+
+:root {
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(16px, 4vw, 32px);
+  --max: 1120px;
+  --radius: 10px;
+  color-scheme: light dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root:lang(ar) { --sans: system-ui, "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif; }
+:root:lang(zh-Hans) { --sans: system-ui, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-block-start: 16px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.7 var(--sans);
+  min-block-size: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+main:focus { outline: none; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+img, svg { max-inline-size: 100%; }
+a { color: inherit; text-underline-offset: .2em; }
+code, pre { font-family: var(--mono); }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.store :focus-visible { outline-color: var(--band-focus); }
+
+.vh { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; inset-inline-start: 8px; inset-block-start: -64px; z-index: 20; background: var(--ink); color: var(--paper); padding: 12px 16px; border-radius: var(--radius); }
+.skip:focus { inset-block-start: 8px; }
+.wrap { inline-size: 100%; max-inline-size: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ───── الرأس ───── */
+.top { border-block-end: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-block: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.1rem; min-block-size: 44px; margin-inline-end: auto; }
+.brand img { border-radius: 8px; }
+.primary { display: flex; flex-wrap: wrap; gap: 0 4px; order: 3; inline-size: 100%; }
+.primary a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 10px; text-decoration: none; font-weight: 600; border-block-end: 3px solid transparent; }
+.primary a:hover { border-block-end-color: var(--line); }
+.primary a[aria-current="page"] { border-block-end-color: var(--stamp); }
+.tools { display: flex; align-items: center; gap: 8px; }
+@media (min-width: 720px) {
+  .primary { order: 0; inline-size: auto; }
+  .brand { margin-inline-end: 12px; }
+  .bar { flex-wrap: nowrap; column-gap: 20px; }
+  .tools { margin-inline-start: auto; }
+}
+.icon-btn, .lang summary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-block-size: 44px; min-inline-size: 44px; padding-inline: 10px;
+  border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--raised); color: var(--ink);
+  font: inherit; font-weight: 600; cursor: pointer; list-style: none;
+}
+.lang summary::-webkit-details-marker { display: none; }
+.lang { position: relative; }
+.lang ul {
+  position: absolute; inset-inline-end: 0; inset-block-start: calc(100% + 6px); z-index: 10;
+  min-inline-size: 180px; padding: 6px; list-style: none;
+  background: var(--raised); border: 1.5px solid var(--line); border-radius: 12px;
+}
+.lang a { display: flex; align-items: center; min-block-size: 44px; padding-inline: 12px; border-radius: 8px; text-decoration: none; }
+.lang a:hover { background: var(--mist); }
+.lang a[aria-current="true"] { font-weight: 800; background: var(--mist); }
+
+/* ───── الأزرار ───── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-block-size: 48px; padding-inline: 20px; border: 2px solid var(--accent); border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer;
+}
+.btn .sz { font-weight: 500; font-size: .85em; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.on-ink, .store .btn.ghost { color: var(--band-ink); border-color: var(--band-ink); }
+.store .btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+.btn.big { min-block-size: 56px; padding-inline: 28px; font-size: 1.1rem; }
+.btn.small { min-block-size: 44px; padding-inline: 14px; font-size: .9rem; }
+@media (prefers-reduced-motion: no-preference) { .btn, .primary a, .chips a, .catgrid a { transition: background-color .15s, border-color .15s; } }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost:hover { background: var(--mist); filter: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 20px; }
+
+/* ───── الواجهة الرئيسية ───── */
+.hero { padding-block: clamp(32px, 7vw, 80px) 12px; }
+h1 { font-size: clamp(2rem, 1.1rem + 3.8vw, 3.5rem); line-height: 1.12; font-weight: 800; max-inline-size: 17em; text-wrap: balance; }
+:root:lang(en) h1, :root:lang(es) h1, :root:lang(fr) h1 { letter-spacing: -.02em; }
+:root:lang(ar) h1, :root:lang(zh-Hans) h1 { line-height: 1.35; letter-spacing: 0; }
+h2 { font-size: clamp(1.4rem, 1rem + 1.4vw, 2rem); line-height: 1.25; font-weight: 800; margin-block-end: 16px; }
+:root:lang(ar) h2, :root:lang(zh-Hans) h2 { line-height: 1.4; }
+h3 { font-size: 1.05rem; line-height: 1.4; }
+.lead { margin-block-start: 16px; max-inline-size: 40em; font-size: 1.15rem; color: var(--stone); }
+.crumb { margin-block-end: 12px; }
+.crumb a { display: inline-flex; align-items: center; min-block-size: 44px; font-weight: 600; }
+
+.search { display: flex; gap: 8px; max-inline-size: 680px; margin-block-start: 28px; }
+.search input {
+  flex: 1; min-inline-size: 0; min-block-size: 52px; padding-inline: 16px;
+  border: 1.5px solid var(--stone); border-radius: var(--radius); background: var(--raised); color: var(--ink); font: inherit; font-size: 1rem;
+}
+.search input::placeholder { color: var(--stone); opacity: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin-block-start: 20px; list-style: none; }
+.chips a { display: inline-flex; align-items: center; min-block-size: 40px; padding-inline: 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--raised); text-decoration: none; font-size: .95rem; }
+.chips a:hover { background: var(--mist); }
+.chips a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 600; }
+.status { margin-block: 16px 4px; color: var(--stone); }
+.note { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); }
+
+/* دفتر الإصدارات: كل تطبيق سطر، والوسم ختم */
+.ledger-sec { padding-block: 32px 8px; }
+.ledger { list-style: none; padding: 0; margin-block-start: 8px; border-block-start: 1px solid var(--line); }
+.ledger[hidden], [hidden] { display: none !important; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding-block: 16px; border-block-end: 1px solid var(--line); }
+.repo { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
+.repo a { text-decoration: none; }
+.repo a:hover { text-decoration: underline; }
+.owner { font-weight: 400; color: var(--stone); }
+.desc { margin-block-start: 2px; color: var(--ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-block-start: 6px; font-size: .88rem; color: var(--stone); }
+.tag { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: var(--stamp); border: 1.5px solid var(--stamp); border-radius: 4px; padding: 0 7px; line-height: 1.6; }
+.badge { font-size: .8rem; font-weight: 700; border: 1px solid var(--stone); border-radius: 4px; padding: 0 7px; line-height: 1.6; }
+@media (max-width: 560px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row .btn { inline-size: 100%; }
+  .search { flex-direction: column; }
+}
+.more { margin-block-start: 20px; }
+
+/* ───── شريط المتجر ───── */
+.store { background: var(--band); color: var(--band-ink); padding-block: clamp(32px, 6vw, 56px); margin-block: clamp(40px, 7vw, 72px); }
+.store h2 { margin-block-end: 8px; }
+.store p { max-inline-size: 34em; }
+.store .btn:not(.ghost) { background: #F0583C; border-color: #F0583C; color: #1B0A05; }
+.store-grid { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 860px) { .store-grid { grid-template-columns: 1.1fr 1fr; gap: 56px; } }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; margin-block-start: 28px; }
+.store .facts { margin-block-start: 0; }
+.facts dt { font-size: .85rem; font-weight: 600; color: var(--stone); }
+.store .facts dt { color: var(--band-stone); }
+.facts dd { font-weight: 700; font-size: 1.05rem; }
+.facts .wide { grid-column: 1 / -1; }
+.facts .wide dd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hash { font-size: .8rem; font-weight: 500; overflow-wrap: anywhere; word-break: break-all; }
+
+/* ───── كيف يعمل / الفئات / الأسئلة ───── */
+.how, .cats, .faq, .prose { padding-block: 24px; }
+.steps { list-style: none; padding: 0; display: grid; gap: 28px; counter-reset: s; }
+@media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+.steps li { counter-increment: s; border-block-start: 2px solid var(--ink); padding-block-start: 14px; }
+.steps li::before { content: counter(s); display: block; font-family: var(--mono); font-weight: 800; color: var(--stamp); font-size: 1.3rem; }
+.steps h3 { margin-block: 4px 6px; font-size: 1.15rem; }
+.steps p { color: var(--stone); }
+.catgrid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.catgrid a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 56px; padding-inline: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); text-decoration: none; font-weight: 600; }
+.catgrid a:hover { background: var(--mist); }
+.cc { font-family: var(--mono); font-weight: 400; color: var(--stone); font-size: .9rem; }
+.faq details { border-block-end: 1px solid var(--line); }
+.faq details:first-of-type { border-block-start: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 56px; padding-block: 8px; font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--mono); font-size: 1.4rem; color: var(--stamp); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding-block-end: 16px; max-inline-size: 44em; color: var(--stone); }
+
+/* ───── صفحات النص والتنزيل ───── */
+.prose p, .prose li { max-inline-size: 44em; }
+.prose p + p { margin-block-start: 14px; }
+.prose.page { padding-block: clamp(32px, 6vw, 64px); }
+.prose.page h1 { margin-block-end: 24px; }
+.plain { padding-inline-start: 1.4em; display: grid; gap: 8px; }
+.cmd { margin-block: 12px 0; padding: 14px 16px; background: var(--band); color: var(--band-ink); border-radius: var(--radius); overflow-x: auto; max-inline-size: 44em; }
+
+/* ───── تفاصيل التطبيق ───── */
+.detail { padding-block: 24px 40px; }
+.detail h1 { font-family: var(--mono); font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem); overflow-wrap: anywhere; letter-spacing: 0; }
+.detail .files { list-style: none; padding: 0; border-block-start: 1px solid var(--line); margin-block-start: 8px; }
+.detail .file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding-block: 14px; border-block-end: 1px solid var(--line); }
+.detail .fname { font-family: var(--mono); font-weight: 700; overflow-wrap: anywhere; }
+.detail h2 { margin-block: 32px 8px; }
+.detail .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+@media (max-width: 560px) { .detail .file { grid-template-columns: minmax(0, 1fr); } .detail .file .btn { inline-size: 100%; } }
+
+/* ───── التذييل ───── */
+.foot { margin-block-start: 48px; border-block-start: 1px solid var(--line); padding-block: 28px; color: var(--stone); font-size: .92rem; }
+.foot p + p { margin-block-start: 4px; }
+.foot-meta { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 8px; margin-block-start: 10px; }
+.foot nav a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 4px; color: var(--ink); font-weight: 600; }
+
+/* ───── صفحة اختيار اللغة و404 ───── */
+.chooser { align-items: center; justify-content: center; }
+.choose { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding-block: 48px; }
+.choose img { border-radius: 20px; }
+.langs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-block-start: 8px; }
+.langs a { display: inline-flex; align-items: center; min-block-size: 52px; padding-inline: 24px; border: 2px solid var(--ink); border-radius: var(--radius); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.langs a:hover { background: var(--mist); }
+.fineprint { color: var(--stone); font-size: .9rem; margin-block-start: 16px; }
+.notfound section { margin-block: 12px; }
+
+@media (forced-colors: active) {
+  .btn, .tag, .badge, .icon-btn { border: 1px solid ButtonText; }
+}
+@media print {
+  .top, .search, .chips, .btn, .foot nav, .skip { display: none !important; }
+  body { background: #fff; color: #000; }
+  .store { background: none; color: #000; }
+}
